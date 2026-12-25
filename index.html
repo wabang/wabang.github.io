@@ -102,34 +102,27 @@ button.show-booking,#checkin button{font:inherit;font-size:15px;font-weight:750;
 #checkin time b{font-size:36px;line-height:1.35;display:block;color:#095448}
 #checkin p{margin:12px 0;font-size:17px;color:#142f30}
 #checkin output{display:block;font-size:24px;overflow-wrap:anywhere;font-weight:bold}
-#checkin details{border-top:1px dashed #aac6c1;margin:14px 0;padding-top:8px;font-size:14px}
-#checkin summary{cursor:pointer;padding:6px 0}
-#checkin input{width:100%;font-size:18px;border:1px solid #678782;padding:10px;border-radius:8px;margin:6px 0}
 body:has(#checkin[open]){overflow:hidden}
 </style></head>
 <body>
 <dialog id="checkin" aria-labelledby="restaurant">
 <header lang="ja"><h2 id="restaurant">焼肉チャンピオン</h2>JR博多シティ店　くうてん 10F</header>
 <section><div lang="ja"><time datetime="2026-12-29T18:30:00+09:00">2026年12月29日（火）<b>18:30</b></time>
-<p>電話で予約しました。<br>予約の確認をお願いします。</p><output id="guest"></output>
+<p>電話で予約しました。<br>予約の確認をお願いします。</p><output id="guest">予約名　チョン・ジフン</output>
 <strong>合計4名 · テーブル席</strong><br>大人2名、子ども2名（9歳・5歳）
 <p>席のみの予約です。<br>禁煙席でお願いします。</p></div>
-<details id="guestEdit" open><summary>예약자명 입력 · 이 화면에서만 사용</summary>
-<label>예약자 이름<input id="guestName" autocomplete="off" maxlength="45" placeholder="일본어로 입력하거나 붙여넣기"></label><button type="button" id="guestDone">직원에게 보여주기</button></details>
 <button type="button" id="exitCard">닫기</button></section></dialog>
 <script>
 (()=>{
- const card=document.getElementById('checkin'), field=document.getElementById('guestName'), editor=document.getElementById('guestEdit');
- function render(){const n=field.value.trim(); document.getElementById('guest').textContent=n?'予約名　'+n:'';editor.open=false}
+ const card=document.getElementById('checkin');
  function show(){card.showModal();card.scrollTop=0}
- const direct=location.hash.startsWith('#dec29/guest/');
- if(direct){try{field.value=decodeURIComponent(location.hash.slice(13)).slice(0,45);history.replaceState(null,'','#dec29');render()}catch{}}
+ const direct=location.hash==='#dec29/checkin'||location.hash.startsWith('#dec29/guest/');
+ if(direct){try{history.replaceState(null,'','#dec29')}catch{}}
+ window.addEventListener('hashchange',()=>{if(location.hash==='#dec29/checkin'||location.hash.startsWith('#dec29/guest/')){document.getElementById('tab-dec29').click();show()}});
  document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.show-booking').forEach(b=>b.onclick=show);
  if(direct)show()
  });
- document.getElementById('guestDone').onclick=render;
- field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)render()};
  document.getElementById('exitCard').onclick=()=>card.close()
 })();
 </script>
